@@ -1,18 +1,22 @@
 
-# Build Spring Boot WAR using Java 17
+# Build stage
 FROM maven:3.9.9-eclipse-temurin-17 AS build
 
 WORKDIR /app
 
-# Copy Maven project from subfolder
-COPY student-group-project-registration/pom.xml ./pom.xml
+# Copy ZIP file from GitHub
+COPY student-group-project-registration.zip /tmp/project.zip
 
-COPY student-group-project-registration/src ./src
+# Extract project ZIP
+RUN apt-get update && apt-get install -y unzip \
+    && unzip /tmp/project.zip -d /tmp/project \
+    && cp -a /tmp/project/student-group-project-registration/. /app/ \
+    && rm -rf /tmp/project /tmp/project.zip
 
-# Build project
+# Build WAR
 RUN mvn -B clean package -DskipTests
 
-# Run application
+# Runtime stage
 FROM eclipse-temurin:17-jre
 
 WORKDIR /app
