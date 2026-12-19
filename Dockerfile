@@ -5,9 +5,9 @@ FROM maven:3.9.9-eclipse-temurin-17 AS build
 WORKDIR /app
 
 # Copy Maven project from subfolder
-COPY student-group-project-registration/pom.xml ./pom.xml
+COPY student-group-project-registration (2)/pom.xml ./pom.xml
 
-COPY student-group-project-registration/src ./src
+COPY student-group-project-registration (2)/src ./src
 
 # Build project
 RUN mvn -B clean package -DskipTests
