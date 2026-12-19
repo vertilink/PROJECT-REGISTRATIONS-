@@ -5,9 +5,9 @@ FROM maven:3.9.9-eclipse-temurin-17 AS build
 WORKDIR /app
 
 # Copy Maven project from subfolder
-COPY student-group-project-registration (2)/pom.xml ./pom.xml
+COPY student-group-project-registration/pom.xml ./pom.xml
 
-COPY student-group-project-registration (2)/src ./src
+COPY student-group-project-registration/src ./src
 
 # Build project
 RUN mvn -B clean package -DskipTests
@@ -21,4 +21,4 @@ COPY --from=build /app/target/student-registration.war app.war
 
 EXPOSE 10000
 
-ENTRYPOINT ["sh", "-c", "java -Dserver.port=${PORT:-10000} -jar /app/app.war"]
+ENTRYPOINT ["sh", "-c", "java -Dserver.port=${PORT:-8080} -jar /app/app.war"]
