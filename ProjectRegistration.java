@@ -29,8 +29,7 @@ public class ProjectRegistration {
     // PostgreSQL-compatible timestamp
     @Column(
         name = "submitted_at",
-        nullable = false,
-        columnDefinition = "TIMESTAMP"
+        columnDefinition = "DATETIME"
     )
     private LocalDateTime submittedAt;
 
