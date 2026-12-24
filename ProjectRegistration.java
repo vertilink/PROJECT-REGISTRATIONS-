@@ -26,10 +26,11 @@ public class ProjectRegistration {
     )
     private Integer memberCount;
 
-    // Compatible with PostgreSQL
+    // PostgreSQL-compatible timestamp
     @Column(
         name = "submitted_at",
-        nullable = false
+        nullable = false,
+        columnDefinition = "TIMESTAMP"
     )
     private LocalDateTime submittedAt;
 
@@ -49,6 +50,12 @@ public class ProjectRegistration {
     }
 
     public void addMember(StudentMember member) {
+        if (member == null) {
+            throw new IllegalArgumentException(
+                "Student member cannot be null"
+            );
+        }
+
         members.add(member);
         member.setRegistration(this);
     }
@@ -77,7 +84,21 @@ public class ProjectRegistration {
         return submittedAt;
     }
 
+    public void setSubmittedAt(LocalDateTime submittedAt) {
+        this.submittedAt = submittedAt;
+    }
+
     public List<StudentMember> getMembers() {
         return members;
+    }
+
+    public void setMembers(List<StudentMember> members) {
+        this.members.clear();
+
+        if (members != null) {
+            for (StudentMember member : members) {
+                addMember(member);
+            }
+        }
     }
 }
